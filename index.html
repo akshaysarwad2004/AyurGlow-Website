@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurGlow | Swadeshi Ayurvedic Beauty - Independence Edition</title>
+    <meta name="description" content="Celebrate India's Independence Day with AyurGlow's 100% natural, Swadeshi Ayurvedic skincare formulations. Experience ancient Vedic wisdom for radiant skin.">
+    
+    <!-- Google Fonts for Luxury Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas background for tricolor ambient glow particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="top">
+        <div class="announcement-content">
+            <span class="flag-icon">🇮🇳</span> 
+            <strong>79th Freedom Celebration Sale:</strong> Get Extra 20% OFF with code <span class="code-badge">FREEDOM79</span> + Free Shipping Across India!
+            <span class="countdown-badge" id="freedomCountdown">Sale Ends Soon</span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-chakra">☸</span>
+                <span class="logo-text">Ayur<span class="highlight-gold">Glow</span></span>
+                <span class="logo-tag">Swadeshi Beauty</span>
+            </a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#special-offer" class="nav-link">Freedom Kit</a>
+                <a href="#products" class="nav-link">Shop Collection</a>
+                <a href="#ingredients" class="nav-link">Sacred Herbs</a>
+                <a href="#dosha-quiz" class="nav-link">Dosha Quiz</a>
+                <a href="#consultation" class="nav-link">Consultation</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn search-toggle" id="searchToggle" aria-label="Toggle Search">
+                    <span class="icon">🔍</span>
+                </button>
+                <div class="cart-icon-container" id="cart-toggle" role="button" aria-label="View Cart">
+                    <span class="cart-icon">🛍️</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Side Shopping Cart Panel -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <div class="cart-header-title">
+                <h3>Your Sacred Ritual Cart</h3>
+                <span class="cart-subtitle">100% Organic & Cruelty-Free</span>
+            </div>
+            <button class="close-cart" id="close-cart" aria-label="Close Cart">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <div class="empty-message">
+                <div class="empty-cart-icon">🌿</div>
+                <p>Your skincare cart is empty.</p>
+                <a href="#products" class="btn btn-secondary btn-sm" id="shopNowCartBtn">Explore Products</a>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="promo-box">
+                <input type="text" id="promoInput" placeholder="Enter code (e.g. FREEDOM79)" autocomplete="off">
+                <button id="applyPromoBtn" class="btn btn-outline">Apply</button>
+            </div>
+            <div id="promoMessage" class="promo-message"></div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal-val">₹0</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" style="display:none;">
+                    <span>Freedom Discount (20%)</span>
+                    <span id="cart-discount-val">-₹0</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total Amount</span>
+                    <span id="cart-total-val">₹0</span>
+                </div>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="checkoutBtn">
+                Proceed to Checkout <span>🔒</span>
+            </button>
+            <p class="trust-badge-text">⚡ Express Delivery across Bharat | Guaranteed Pure Ayurveda</p>
+        </div>
+    </aside>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="independence-badge">
+                    <span class="tricolor-dot saffron"></span>
+                    <span class="tricolor-dot white"></span>
+                    <span class="tricolor-dot green"></span>
+                    <span>🇮🇳 79th Independence Day Swadeshi Special</span>
+                </div>
+                
+                <h1>Pure Vedic Secrets for <span class="text-gradient-gold">Radiant Indian Skin</span></h1>
+                <p class="hero-description">
+                    Handcrafted in Bharat using 5,000-year-old authentic Ayurvedic elixir formulations. Free from parabens, sulfates, and synthetic chemicals. Celebrating freedom through pure holistic beauty.
+                </p>
+                
+                <div class="hero-cta-group">
+                    <a href="#special-offer" class="btn btn-primary btn-glow">
+                        <span class="btn-text">Claim Freedom Offer</span>
+                        <span class="btn-icon">✨</span>
+                    </a>
+                    <a href="#products" class="btn btn-secondary">
+                        <span>Explore Shop</span>
+                    </a>
+                </div>
+
+                <div class="hero-features-bar">
+                    <div class="feature-item">
+                        <span class="feature-icon">🌿</span>
+                        <div>
+                            <strong>100% Swadeshi</strong>
+                            <small>Sourced from Organic Indian Farms</small>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✨</span>
+                        <div>
+                            <strong>Zero Chemicals</strong>
+                            <small>Pure Ayush Certified Elixirs</small>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🇮🇳</span>
+                        <div>
+                            <strong>Pride of Bharat</strong>
+                            <small>100k+ Happy Radiant Rituals</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <div class="hero-image-wrapper">
+                    <img src="images/hero.png" alt="AyurGlow Independence Edition Luxury Ayurvedic Skincare" class="hero-img">
+                    <div class="hero-floating-card top-right">
+                        <span class="card-icon">👑</span>
+                        <div>
+                            <strong>Kumkumadi Saffron</strong>
+                            <small>100% Authentic Vedic Elixir</small>
+                        </div>
+                    </div>
+                    <div class="hero-floating-card bottom-left">
+                        <span class="card-icon">🇮🇳</span>
+                        <div>
+                            <strong>Independence Special</strong>
+                            <small>Extra 20% OFF Limited Offer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Independence Day Freedom Special Banner Section -->
+    <section class="special-offer-section" id="special-offer">
+        <div class="section-container">
+            <div class="offer-card">
+                <div class="offer-badge-flag">🇮🇳 SWADESHI FREEDOM KIT</div>
+                <div class="offer-grid">
+                    <div class="offer-image-box">
+                        <img src="images/tiranga_set.png" alt="Swadeshi Freedom Beauty Set" class="offer-img">
+                    </div>
+                    <div class="offer-details">
+                        <div class="rating-stars">★★★★★ <span class="rating-count">(4.9/5 from 2,400+ reviews)</span></div>
+                        <h2 class="offer-title">The Independence Freedom Skincare Hamper</h2>
+                        <p class="offer-desc">
+                            A curated 3-step royal skincare ritual celebrating Bharat's rich floral heritage. Includes Kumkumadi Saffron Elixir, Purifying Neem Wash, and Royal Sandalwood Brightening Ubtan.
+                        </p>
+                        <ul class="offer-highlights">
+                            <li>✔️ Restores natural skin glow & evens skin tone</li>
+                            <li>✔️ Deeply cleanses and pacifies Pitta & Kapha Doshas</li>
+                            <li>✔️ Free Hand-Carved Brass Applicator spoon included</li>
+                        </ul>
+                        <div class="offer-price-box">
+                            <span class="price-current">₹1,999</span>
+                            <span class="price-original">₹3,499</span>
+                            <span class="price-save">Save 43%</span>
+                        </div>
+                        <div class="offer-action">
+                            <button class="btn btn-primary btn-glow add-to-cart-btn" data-id="101" data-name="Swadeshi Freedom Skincare Hamper" data-price="1999" data-img="images/tiranga_set.png">
+                                Add Freedom Kit to Cart 🛍️
+                            </button>
+                            <span class="offer-urgency">⚡ Limited Edition: Only 150 Hamper Boxes remaining!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <main class="container" id="products">
+        <div class="section-header text-center">
+            <span class="section-subtitle">SWADESHI BEAUTY COLLECTION</span>
+            <h2 class="section-title">Our Best Selling Ayurvedic Rituals</h2>
+            <div class="section-divider">
+                <span class="divider-line"></span>
+                <span class="divider-icon">☸</span>
+                <span class="divider-line"></span>
+            </div>
+        </div>
+        
+        <!-- Live Search & Filter Bar Component -->
+        <div class="search-wrapper">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="productSearch" placeholder="Search remedies (e.g. Saffron, Neem, Ubtan, Oil)..." autocomplete="off">
+                <button id="clearSearch" class="clear-search-btn" aria-label="Clear Search">&times;</button>
+            </div>
+            
+            <div class="category-filters">
+                <button class="filter-chip active" data-filter="all">All Products</button>
+                <button class="filter-chip" data-filter="serum">Elixirs & Oils</button>
+                <button class="filter-chip" data-filter="cleanser">Cleansers</button>
+                <button class="filter-chip" data-filter="ubtan">Ubtans & Packs</button>
+            </div>
+
+            <p id="noResultsMessage" class="no-results-text">No Ayurvedic remedies match your current search.</p>
+        </div>
+
+        <div class="grid" id="productGrid">
+            
+            <!-- Product 1 -->
+            <article class="card product-card" data-id="1" data-name="Kumkumadi Face Oil" data-price="1299" data-category="serum">
+                <div class="card-badge freedom-tag">Best Seller</div>
+                <div class="img-container">
+                    <img src="images/kumkumadi.png" alt="Kumkumadi Face Oil - Kashmiri Saffron Elixir" loading="lazy">
+                    <button class="quick-add-overlay add-to-cart-btn" aria-label="Quick Add Kumkumadi Oil">Quick Add +</button>
+                </div>
+                <div class="card-body">
+                    <div class="product-meta">
+                        <span class="dosha-pill">Tridoshic Balance</span>
+                        <span class="product-rating">★ 4.9 (840)</span>
+                    </div>
+                    <h3>Kumkumadi Miraculous Face Oil</h3>
+                    <p class="product-desc">Infused with 26 Kashmiri saffron strands & goat milk for timeless radiance.</p>
+                    <div class="card-footer-row">
+                        <div class="price-wrapper">
+                            <span class="price">₹1,299</span>
+                            <span class="price-mrp">₹1,800</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="card product-card" data-id="2" data-name="Purifying Neem Cleanser" data-price="450" data-category="cleanser">
+                <div class="card-badge pure-tag">100% Herbal</div>
+                <div class="img-container">
+                    <img src="images/neem.png" alt="Purifying Neem Cleanser" loading="lazy">
+                    <button class="quick-add-overlay add-to-cart-btn" aria-label="Quick Add Neem Cleanser">Quick Add +</button>
+                </div>
+                <div class="card-body">
+                    <div class="product-meta">
+                        <span class="dosha-pill">Pacifies Pitta</span>
+                        <span class="product-rating">★ 4.8 (620)</span>
+                    </div>
+                    <h3>Purifying Neem & Turmeric Cleanser</h3>
+                    <p class="product-desc">Deeply purifies clogged pores and heals active breakouts gently without drying.</p>
+                    <div class="card-footer-row">
+                        <div class="price-wrapper">
+                            <span class="price">₹450</span>
+                            <span class="price-mrp">₹600</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="card product-card" data-id="3" data-name="Sandalwood Brightening Ubtan" data-price="650" data-category="ubtan">
+                <div class="card-badge royal-tag">Ancient Recipe</div>
+                <div class="img-container">
+                    <img src="images/sandalwood.png" alt="Sandalwood Brightening Ubtan" loading="lazy">
+                    <button class="quick-add-overlay add-to-cart-btn" aria-label="Quick Add Sandalwood Ubtan">Quick Add +</button>
+                </div>
+                <div class="card-body">
+                    <div class="product-meta">
+                        <span class="dosha-pill">Cooling Pitta</span>
+                        <span class="product-rating">★ 4.9 (510)</span>
+                    </div>
+                    <h3>Sandalwood Brightening Ubtan</h3>
+                    <p class="product-desc">Pure Mysuru Chandan and rose petals face pack for sun-tan removal and glow.</p>
+                    <div class="card-footer-row">
+                        <div class="price-wrapper">
+                            <span class="price">₹650</span>
+                            <span class="price-mrp">₹900</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="card product-card" data-id="4" data-name="Swadeshi Freedom Skincare Hamper" data-price="1999" data-category="ubtan serum cleanser">
+                <div class="card-badge freedom-tag">Freedom Special</div>
+                <div class="img-container">
+                    <img src="images/tiranga_set.png" alt="Swadeshi Freedom Skincare Hamper" loading="lazy">
+                    <button class="quick-add-overlay add-to-cart-btn" aria-label="Quick Add Swadeshi Kit">Quick Add +</button>
+                </div>
+                <div class="card-body">
+                    <div class="product-meta">
+                        <span class="dosha-pill">Complete Ritual</span>
+                        <span class="product-rating">★ 5.0 (1,200)</span>
+                    </div>
+                    <h3>Swadeshi Freedom Skincare Kit</h3>
+                    <p class="product-desc">Limited edition 3-step luxury Ayurvedic beauty box wrapped in patriotic silk.</p>
+                    <div class="card-footer-row">
+                        <div class="price-wrapper">
+                            <span class="price">₹1,999</span>
+                            <span class="price-mrp">₹3,499</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Ayurvedic Sacred Herbs 3D Flip Card Section -->
+    <section class="ingredients-section" id="ingredients">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">SACRED BOTANICALS</span>
+                <h2 class="section-title">Ancient Swadeshi Ingredients</h2>
+                <p class="section-desc">Hover or tap cards to unveil the ancient healing benefits behind our organic herbs.</p>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-icon">🌿</span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+
+            <div class="grid ingredients-grid">
+                
+                <!-- Ingredient 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="herb-img-wrapper">
+                                <img src="images/turmeric_ingredient.png" alt="Organic Turmeric Haridra Root">
+                            </div>
+                            <div class="herb-front-title">
+                                <h3>Organic Turmeric (Haridra)</h3>
+                                <span class="flip-hint">Hover / Tap to Flip 🔄</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="back-icon">✨</div>
+                            <h3>Haridra Healing Power</h3>
+                            <p>Rich in curcumin, this sacred golden spice destroys skin toxins, fights hyperpigmentation, and creates a natural luminous sheen.</p>
+                            <span class="dosha-tag">Pacifies: Kapha & Pitta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredient 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="herb-img-wrapper">
+                                <img src="images/neem_ingredient.png" alt="Pure Neem Leaves Nimba">
+                            </div>
+                            <div class="herb-front-title">
+                                <h3>Pure Neem (Nimba)</h3>
+                                <span class="flip-hint">Hover / Tap to Flip 🔄</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="back-icon">🌱</div>
+                            <h3>Nimba Detox Benefits</h3>
+                            <p>Nature's ultimate antibacterial miracle. Deeply purifies blood impurities, soothes inflammation, and keeps acne at bay.</p>
+                            <span class="dosha-tag">Pacifies: Pitta & Kapha</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredient 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="herb-img-wrapper">
+                                <img src="images/saffron_ingredient.png" alt="Kashmiri Saffron Kumkuma">
+                            </div>
+                            <div class="herb-front-title">
+                                <h3>Kashmiri Saffron (Kumkuma)</h3>
+                                <span class="flip-hint">Hover / Tap to Flip 🔄</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="back-icon">👑</div>
+                            <h3>Kumkuma Royal Elixir</h3>
+                            <p>Harvested from the valleys of Pampore, Kashmir. Revered for centuries to even out skin tone, smooth fine lines, and impart a golden radiance.</p>
+                            <span class="dosha-tag">Tridoshic (All Skin Types)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Ayurvedic Dosha Quiz Section -->
+    <section class="dosha-quiz-section" id="dosha-quiz">
+        <div class="container">
+            <div class="quiz-wrapper">
+                <div class="quiz-header text-center">
+                    <span class="section-subtitle">PERSONALIZED WELLNESS</span>
+                    <h2>Discover Your Ayurvedic Skin Dosha</h2>
+                    <p>Select your primary skin tendency to uncover your customized Swadeshi ritual.</p>
+                </div>
+                
+                <div class="quiz-options-grid">
+                    <div class="quiz-card" data-dosha="vata">
+                        <div class="dosha-icon">💨</div>
+                        <h3>Vata Skin</h3>
+                        <p>Dry, thin, delicate, cool to touch, prone to fine lines when dehydrated.</p>
+                        <button class="btn btn-outline quiz-select-btn">Select Vata</button>
+                    </div>
+
+                    <div class="quiz-card" data-dosha="pitta">
+                        <div class="dosha-icon">🔥</div>
+                        <h3>Pitta Skin</h3>
+                        <p>Sensitive, warm, fair, prone to redness, acne, sunspots, and reactivity.</p>
+                        <button class="btn btn-outline quiz-select-btn">Select Pitta</button>
+                    </div>
+
+                    <div class="quiz-card" data-dosha="kapha">
+                        <div class="dosha-icon">🌊</div>
+                        <h3>Kapha Skin</h3>
+                        <p>Oily, soft, thick, smooth, prone to enlarged pores and stubborn blackheads.</p>
+                        <button class="btn btn-outline quiz-select-btn">Select Kapha</button>
+                    </div>
+                </div>
+
+                <div class="quiz-result-box" id="doshaResult" style="display: none;">
+                    <div class="result-content">
+                        <span class="result-badge" id="resBadge">Vata Balanced</span>
+                        <h3 id="resTitle">Your Personalized Ritual</h3>
+                        <p id="resDesc">Loading your Ayurvedic skincare recommendation...</p>
+                        <a href="#products" class="btn btn-primary" id="resCta">View Recommended Elixir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Consultation Section -->
+    <section class="consultation-section" id="consultation">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">EXPERT VEDIC CARE</span>
+                <h2 class="section-title">Free Ayurvedic Consultation & Registration</h2>
+                <p class="section-desc">Speak directly with our qualified Vaidyas (Ayurvedic Physicians) for a personalized regime.</p>
+            </div>
+
+            <div class="form-wrapper">
+                <form id="ayurvedaForm" novalidate>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" required>
+                            <span class="error-msg" id="nameError">Please enter your name (min 3 characters).</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="e.g. aarav@example.com" required>
+                            <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Mobile Phone (WhatsApp) <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="e.g. 9876543210" required>
+                            <span class="error-msg" id="phoneError">Please enter a valid 10-digit Indian phone number.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skinType">Ayurvedic Skin Profile <span class="required">*</span></label>
+                            <select id="skinType" name="skinType" required>
+                                <option value="">-- Select Skin Profile --</option>
+                                <option value="vata">Vata (Dry / Dehydrated)</option>
+                                <option value="pitta">Pitta (Sensitive / Breakout prone)</option>
+                                <option value="kapha">Kapha (Oily / Congested)</option>
+                                <option value="tridoshic">Combination / Unknown</option>
+                            </select>
+                            <span class="error-msg" id="skinError">Please choose a skin profile.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Skin Concerns or Notes <span class="required">*</span></label>
+                        <textarea id="message" name="message" rows="4" placeholder="Describe your skin issues or ask our Vaidya a question..." required></textarea>
+                        <span class="error-msg" id="messageError">Please enter a message.</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn">
+                        <span>Register for Free Consultation</span>
+                        <span>🇮🇳</span>
+                    </button>
+                    
+                    <div class="success-alert" id="formSuccess">
+                        ✨ <strong>Jai Hind! Registration Successful!</strong> Our senior Vaidya will review your profile and reach out within 2 hours.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-chakra">☸</span>
+                    <span class="logo-text">Ayur<span class="highlight-gold">Glow</span></span>
+                </a>
+                <p class="footer-tagline">
+                    Rooted in Bharat's 5,000-year-old Vedic science. Bringing luxury, pure, chemical-free Swadeshi beauty rituals to every home.
+                </p>
+                <div class="freedom-footer-badge">
+                    <span>🇮🇳 Swadeshi Pride</span> | <span>100% Made in India</span>
+                </div>
+            </div>
+
+            <div class="footer-links-group">
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#special-offer">Freedom Kit</a></li>
+                        <li><a href="#products">Shop Collection</a></li>
+                        <li><a href="#ingredients">Sacred Herbs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Sacred Formulations</h4>
+                    <ul>
+                        <li><a href="#products">Kumkumadi Oil</a></li>
+                        <li><a href="#products">Neem Cleanser</a></li>
+                        <li><a href="#products">Sandalwood Ubtan</a></li>
+                        <li><a href="#products">Tiranga Glow Set</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Independence Special</h4>
+                    <p class="footer-promo-note">Use code <strong class="text-gold">FREEDOM79</strong> at checkout for 20% instant discount across all orders.</p>
+                    <div class="payment-icons">
+                        <span>💳 UPI</span>
+                        <span>💳 Cards</span>
+                        <span>🚚 NetBanking</span>
+                        <span>💵 COD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 AyurGlow Beauty. Happy 79th Independence Day! Crafted with Pride in India 🇮🇳</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- External JS code file -->
+    <script src="script.js"></script>
+</body>
+</html>
